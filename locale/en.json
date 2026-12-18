@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cross-session search",
+    "description": "Search message content across DSH sessions by time, workspace, and result limits."
+  }
+}

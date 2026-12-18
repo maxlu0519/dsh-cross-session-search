@@ -1,0 +1,3 @@
+- insert:
+    - id: cross-session-search
+      name: '@local/cross-session-search'

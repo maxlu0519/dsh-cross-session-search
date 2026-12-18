@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cross-session search">
+  <defs>
+    <linearGradient id="dsh-search-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4f8df7"/>
+      <stop offset="1" stop-color="#2456c7"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#dsh-search-bg)"/>
+  <path d="M16 20.5h23a5.5 5.5 0 0 1 5.5 5.5v8" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M16 20.5v13a5.5 5.5 0 0 0 5.5 5.5h3.1v7.4l8.2-7.4h2.2" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="43" cy="39" r="9.2" fill="#2456c7" stroke="#ffffff" stroke-width="3.2"/>
+  <path d="m49.9 45.9 6.1 6.1" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M21 27h11M21 32.5h6.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.92"/>
+</svg>
