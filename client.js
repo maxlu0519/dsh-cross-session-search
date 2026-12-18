@@ -1,8 +1,8 @@
-/* Browser half of @local/cross-session-search. Loaded through the DSH client module loader. */
+/* Browser half of dsh-cross-session-search. Loaded through the DSH client module loader. */
 (function () {
   'use strict';
 
-  const PLUGIN_ID = '@local/cross-session-search';
+  const PLUGIN_ID = 'dsh-cross-session-search';
   const PANEL_ID = 'cross-session-search';
   const NS = 'cross-session-search';
   const API_BASE = 'api/cross-session-search';

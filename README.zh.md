@@ -21,9 +21,14 @@
 
 ## 安装
 
-本仓库是插件源码。包名为 `@local/cross-session-search`，标记为私有，未发布到 npm。
+本包通过 GitHub 分发，没有发布到 npm。
 
-请使用 DSH 的插件管理能力把本目录作为本地 bundle 安装（本地 bundle 的安装目标就是这个目录）。如果安装后客户端模块尚未加载，刷新一次 Web 页面。无需构建步骤：浏览器侧是自包含的客户端模块，Host 侧是普通 ESM 模块。
+- **DSH Web / 终端启动的 DSH**：执行 `dsh plugin --profile web add github:maxlu0519/dsh-cross-session-search`，然后重启。
+- **DSH NEXT（桌面）**：在 DSH NEXT 中打开 **插件 → 添加插件**，输入同一个 GitHub 地址。桌面端的包操作由桌面程序自己管理，`dsh` CLI 不管理 `desktop` profile。
+- 需要固定版本时，在 GitHub 地址后加 `#v0.1.0`（或完整 commit id）。
+- 每个 GitHub Release 还附带一份打包好的 `.tgz`，可离线安装，例如 `dsh plugin --profile web add ./dsh-cross-session-search-0.1.0.tgz`。
+
+本地开发时，可以把本目录作为本地 bundle 安装。若安装后客户端模块尚未加载，刷新一次 Web 页面。无需构建步骤：浏览器侧是自包含的客户端模块，Host 侧是普通 ESM 模块。
 
 ## 设置
 
@@ -54,6 +59,18 @@
 ## 大型历史与索引
 
 DSH 默认关闭全文会话索引。宿主开启会话搜索索引后，「自动」会用索引快速搜索，不会受少量候选会话的限制。索引未开启时，「自动」和「文本包含」必须读取完整会话日志，最多检查 `min(显示会话上限, 12)` 个候选会话；历史很大时可能比较慢。此时可以收窄时间或工作区范围、降低「显示会话上限」，或请 DSH 部署方开启全文会话搜索。本插件不会改动宿主的索引配置。
+
+要开启官方索引以加快搜索，在 profile 的 `cordis.patch.yml` 中加入下面的覆盖（每个 profile 做一次；同时运行的 DSH 进程要使用不同的数据库文件）：
+
+```yaml
+- id: session-query-sqlite
+  name: '@deepseek-ai/dsh-session-query-sqlite'
+  config:
+    openAt: first-search
+    path: C:/Users/you/.dsh/cache/session-search-web.db
+```
+
+Web 的 profile 是 `~/.dsh/profiles/web`，DSH NEXT 的是 `~/.dsh/profiles/desktop`。修改后重启。第一次搜索会建立索引，历史很大时可能要等一会儿；之后再搜索就会使用索引。索引按词和短语匹配，不匹配任意子串；如果还希望能回退搜索部分中文，请把「匹配方式」保持在「自动」；要绝对最快、接受该取舍则选「仅全文索引」。
 
 ## 隐私与安全
 

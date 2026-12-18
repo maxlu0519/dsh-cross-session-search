@@ -1,7 +1,6 @@
 {
-  "name": "@local/cross-session-search",
+  "name": "dsh-cross-session-search",
   "version": "0.1.0",
-  "private": true,
   "description": "Search message content across DeepSeek Harness sessions by time, workspace, and result limits.",
   "icon": "icon.svg",
   "type": "module",

@@ -21,9 +21,14 @@ A DSH Web plugin that searches message content across sessions. It adds a global
 
 ## Install
 
-This repository is the plugin source. The package is marked private under the `@local/` scope and is not published to npm.
+The package is distributed from GitHub. It is not published to npm.
 
-Install the directory as a local bundle with DSH's plugin manager (the local bundle installation target is this directory). Reload the Web UI if the client module was not loaded during installation. No build step is required: the browser half is a self-contained client module and the host half is plain ESM.
+- **DSH Web / terminal-started DSH**: `dsh plugin --profile web add github:maxlu0519/dsh-cross-session-search` then restart.
+- **DSH NEXT (desktop)**: open **Plugins → Add plugin** in DSH NEXT and enter the same GitHub address. Desktop package operations are owned by the desktop app; the `desktop` profile is not managed by the `dsh` CLI.
+- To pin a release, append `#v0.1.0` (or a full commit id) to the GitHub address.
+- Each GitHub release also attaches a packaged `.tgz` for offline installation, for example `dsh plugin --profile web add ./dsh-cross-session-search-0.1.0.tgz`.
+
+For local development, install this directory as a local bundle with `install_bundle` instead. Reload the Web UI if the client module was not loaded during installation. No build step is required: the browser half is a self-contained client module and the host half is plain ESM.
 
 ## Settings
 
@@ -54,6 +59,18 @@ Time ranges use the browser's local time zone. "Last N days" is a rolling window
 ## Large histories and indexing
 
 DSH ships with full-text session indexing disabled by default. When the host's session search index is enabled, Automatic searches the index quickly and is not limited to a small candidate set. When it is disabled, Automatic and Text contains must read whole session logs; the scan is capped at `min(sessions shown, 12)` candidates and can be slow on very large histories. In that situation, narrow the time or workspace scope, lower the "Sessions shown" limit, or ask the DSH deployment to enable full-text session search. This plugin does not change the host's index configuration.
+
+To enable the official index for faster searches, add this override to the profile's `cordis.patch.yml` (one-time per profile; use a separate database file for each running DSH process):
+
+```yaml
+- id: session-query-sqlite
+  name: '@deepseek-ai/dsh-session-query-sqlite'
+  config:
+    openAt: first-search
+    path: C:/Users/you/.dsh/cache/session-search-web.db
+```
+
+Web's profile is `~/.dsh/profiles/web`, and DSH NEXT's is `~/.dsh/profiles/desktop`. Restart after changing the file. The first search builds the index, which can take a while on a large history; later searches use it. The index matches tokens and phrases, not arbitrary substrings, so keep **Matching** on **Automatic** if you still want partial CJK text to fall back to the slower scan, or use **Indexed search only** for the fastest behavior with that recall tradeoff.
 
 ## Privacy and security
 
